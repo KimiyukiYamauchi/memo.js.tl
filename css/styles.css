@@ -12,3 +12,15 @@ li > div {
 button {
   margin-left: 16px;
 }
+
+.input-error {
+  border: 2px solid #ff4d4f;
+  background-color: #fff2f0;
+  outline: none;
+}
+
+.memo-date {
+  font-size: 0.8em;
+  color: #666;
+  margin-left: 12px;
+}
