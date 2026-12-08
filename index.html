@@ -1,26 +1,34 @@
 <!doctype html>
 <html lang="ja">
   <head>
-    <title>簡単メモアプリ</title>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>簡単メモアプリ</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
 
   <body>
-    <h1 id="title">簡単メモアプリ</h1>
-    <input id="add-text" />
-    <button id="add-button">追加</button>
-    <div class="container">
-      <p>メモ一覧</p>
-      <ul id="memo-list">
-        <li>
-          <div>
-            <p>本を読む</p>
-            <button>削除</button>
-          </div>
-        </li>
-      </ul>
-    </div>
+    <main class="app">
+      <header>
+        <span class="subtitle">MEMO NOTE</span>
+        <h1 id="title">簡単メモアプリ</h1>
+        <p class="description">忘れたくないことを、ここに。</p>
+      </header>
+
+      <section class="input-area">
+        <label for="add-text">新しいメモ</label>
+        <input id="add-text" placeholder="メモを入力してください" />
+        <button id="add-button">追加</button>
+      </section>
+
+      <div class="container">
+        <h2>メモ一覧</h2>
+        <ul id="memo-list"></ul>
+      </div>
+
+      <footer>MEMO NOTE | Vanilla JavaScript</footer>
+    </main>
+
     <script src="js/index.js"></script>
   </body>
 </html>

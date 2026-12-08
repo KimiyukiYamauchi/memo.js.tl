@@ -1,14 +1,174 @@
-.container {
-  border: solid 1px #ccc;
-  padding: 16px;
-  margin: 8px;
+* {
+  box-sizing: border-box;
 }
 
-li > div {
-  display: flex;
-  align-items: center;
+body {
+  margin: 0;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-family: sans-serif;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+header {
+  padding: 32px;
+  margin-bottom: 24px;
+  background: #172554;
+  color: white;
+  border-radius: 16px;
+}
+
+.subtitle {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #93c5fd;
+  font-weight: bold;
+}
+
+h1 {
+  margin: 12px 0;
+  font-size: 28px;
+}
+
+.description {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.input-area,
+.container {
+  padding: 24px;
+  margin-bottom: 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px #0f172a08;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input {
+  width: calc(100% - 90px);
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
 }
 
 button {
-  margin-left: 16px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+#add-button {
+  margin-left: 8px;
+  background: #2563eb;
+  color: white;
+}
+
+#add-button:hover {
+  background: #1d4ed8;
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+}
+
+li > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  align-items: center;
+}
+
+li p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+li small {
+  grid-column: 1;
+  color: #64748b;
+  font-size: 11px;
+}
+
+li button {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+li button:hover {
+  background: #fecaca;
+}
+
+#memo-list:empty::before {
+  content: "まだメモがありません";
+  display: block;
+  padding: 32px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  header,
+  .input-area,
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
 }
