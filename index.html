@@ -3,24 +3,120 @@
   <head>
     <title>簡単メモアプリ</title>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="css/styles.css" />
   </head>
 
   <body>
     <h1 id="title">簡単メモアプリ</h1>
-    <input id="add-text" />
-    <button id="add-button">追加</button>
+
+    <form id="add-form">
+      <input id="add-text" placeholder="メモを入力" autocomplete="off" />
+      <button id="add-button" type="submit">追加</button>
+    </form>
+
     <div class="container">
-      <p>メモ一覧</p>
-      <ul id="memo-list">
-        <li>
-          <div>
-            <p>本を読む</p>
-            <button>削除</button>
-          </div>
-        </li>
-      </ul>
+      <p>メモ一覧（<span id="memo-count">0</span>件）</p>
+      <p id="empty-message">メモはまだありません</p>
+      <ul id="memo-list"></ul>
     </div>
-    <script src="js/index.js"></script>
+
+    <script>
+      // ==============================
+      // 1. HTMLの部品を取得する
+      // ==============================
+      const addForm = document.getElementById("add-form");
+      const addText = document.getElementById("add-text");
+      const memoList = document.getElementById("memo-list");
+      const memoCount = document.getElementById("memo-count");
+      const emptyMessage = document.getElementById("empty-message");
+
+      // ==============================
+      // 2. メモのデータ(配列)と保存・読み込み
+      // ==============================
+      const STORAGE_KEY = "memos";
+      let memos = loadMemos(); // 起動時に、前回保存したメモを読み込む
+
+      function loadMemos() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return saved ? JSON.parse(saved) : [];
+        } catch (error) {
+          return []; // 読み込めないときは空から始める
+        }
+      }
+
+      function saveMemos() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(memos));
+        } catch (error) {
+          // 保存できない環境でも、アプリ自体は動かす
+        }
+      }
+
+      // ==============================
+      // 3. 画面を描き直す関数
+      //    配列 memos の中身をそのまま一覧に表示する
+      // ==============================
+      function render() {
+        memoList.innerHTML = ""; // いったん一覧を空にする
+
+        memos.forEach((text, index) => {
+          const li = document.createElement("li");
+          const div = document.createElement("div");
+
+          const p = document.createElement("p");
+          p.textContent = text;
+
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.textContent = "削除";
+          deleteButton.addEventListener("click", () => {
+            deleteMemo(index);
+          });
+
+          div.appendChild(p);
+          div.appendChild(deleteButton);
+          li.appendChild(div);
+          memoList.appendChild(li);
+        });
+
+        memoCount.textContent = memos.length; // 件数を更新
+        emptyMessage.hidden = memos.length > 0; // 0件のときだけ案内を表示
+      }
+
+      // ==============================
+      // 4. メモを追加・削除する関数
+      // ==============================
+      function addMemo(text) {
+        memos.push(text);
+        saveMemos();
+        render();
+      }
+
+      function deleteMemo(index) {
+        memos.splice(index, 1); // index番目のメモを1件削除
+        saveMemos();
+        render();
+      }
+
+      // ==============================
+      // 5. 追加ボタン / Enterキーで追加する
+      // ==============================
+      addForm.addEventListener("submit", (event) => {
+        event.preventDefault(); // ページが再読み込みされるのを防ぐ
+
+        const text = addText.value.trim(); // 前後の空白を取り除く
+        if (text !== "") {
+          addMemo(text);
+          addText.value = ""; // 入力欄を空に戻す
+        }
+        addText.focus(); // すぐ次のメモを書けるようにする
+      });
+
+      // ==============================
+      // 6. 最初の表示
+      // ==============================
+      render();
+      addText.focus();
+    </script>
   </body>
 </html>
