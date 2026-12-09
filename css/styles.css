@@ -1,14 +1,122 @@
+/* 全体 */
+body {
+  background-color: #eee6d8;
+  font-family: "Yu Gothic", sans-serif;
+  padding: 40px 20px;
+  color: #444;
+}
+
+/* メモ帳本体 */
 .container {
-  border: solid 1px #ccc;
-  padding: 16px;
-  margin: 8px;
+  max-width: 650px;
+  margin: 0 auto;
+  background: #fffdf5;
+  padding: 35px;
+  border-radius: 5px;
+  box-shadow: 5px 8px 20px rgba(0, 0, 0, 0.15);
+  border-left: 8px solid #b77b65;
 }
 
-li > div {
-  display: flex;
-  align-items: center;
+/* タイトル */
+h1 {
+  text-align: center;
+  color: #6d5547;
+  margin-bottom: 30px;
 }
 
-button {
-  margin-left: 16px;
+/* 入力欄 */
+#add-text {
+  width: 75%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: 2px solid #b9a895;
+  background: transparent;
+  font-size: 16px;
+  outline: none;
+}
+
+/* 入力欄のフォーカス */
+#add-text:focus {
+  border-bottom-color: #b77b65;
+}
+
+/* 空入力時のエラー演出 */
+#add-text.error {
+  border: 2px solid #ff3333;
+  border-radius: 5px;
+  box-shadow:
+    0 0 8px #ff3333,
+    0 0 15px rgba(255, 0, 0, 0.5);
+}
+
+/* 追加ボタン */
+#add-button {
+  padding: 12px 18px;
+  background-color: #a87962;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#add-button:hover {
+  background-color: #875c49;
+}
+
+/* メモ一覧 */
+#memo-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 30px;
+}
+
+/* 個々のメモ */
+#memo-list li {
+  background-color: #fffdf5;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 29px,
+    #d9dfe4 30px
+  );
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  border-left: 3px solid #d88b82;
+  min-height: 65px;
+}
+
+/* メモ本文 */
+#memo-list p {
+  margin: 5px 0 12px;
+  line-height: 30px;
+  white-space: pre-wrap;
+}
+
+/* 日時 */
+#memo-list small {
+  color: #999;
+  font-size: 11px;
+}
+
+/* 削除ボタン */
+#memo-list button {
+  float: right;
+  background: #c58e83;
+  color: white;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#memo-list button:hover {
+  background: #a76c61;
+}
+
+/* エラーメッセージ */
+#error-message {
+  color: #e53935;
+  font-size: 13px;
+  margin-top: 8px;
+  margin-bottom: 0;
 }
