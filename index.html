@@ -21,6 +21,49 @@
         </li>
       </ul>
     </div>
-    <script src="js/index.js"></script>
+
+    <script>
+      const addText = document.getElementById("add-text");
+      const addButton = document.getElementById("add-button");
+      const memoList = document.getElementById("memo-list");
+
+      // メモ要素（li）を生成して一覧に追加する関数
+      const createMemoItem = (text) => {
+        const li = document.createElement("li");
+        const div = document.createElement("div");
+
+        const p = document.createElement("p");
+        p.textContent = text;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "削除";
+        deleteButton.addEventListener("click", () => {
+          li.remove();
+        });
+
+        div.appendChild(p);
+        div.appendChild(deleteButton);
+        li.appendChild(div);
+        memoList.appendChild(li);
+      };
+
+      // 「追加」ボタンクリック時の処理
+      const onClickAdd = () => {
+        const text = addText.value.trim();
+        if (text === "") return; // 空文字の場合は追加しない
+
+        createMemoItem(text);
+        addText.value = ""; // 入力欄をクリア
+      };
+
+      addButton.addEventListener("click", onClickAdd);
+
+      // 最初からHTMLに書かれているメモ（「本を読む」）の削除ボタンも有効化
+      document.querySelectorAll("#memo-list button").forEach((button) => {
+        button.addEventListener("click", (e) => {
+          e.target.closest("li").remove();
+        });
+      });
+    </script>
   </body>
 </html>
