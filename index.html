@@ -1,26 +1,68 @@
 <!doctype html>
 <html lang="ja">
   <head>
-    <title>簡単メモアプリ</title>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Memo | 簡単メモアプリ</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
 
   <body>
-    <h1 id="title">簡単メモアプリ</h1>
-    <input id="add-text" />
-    <button id="add-button">追加</button>
-    <div class="container">
-      <p>メモ一覧</p>
-      <ul id="memo-list">
-        <li>
+    <main class="app">
+      <header class="header">
+        <div class="logo">✦ MY MEMO</div>
+        <p class="subtitle">Your little space for thoughts.</p>
+        <h1>今日のメモ</h1>
+        <p class="description">
+          思いついたことを、自由に書き留めよう。
+        </p>
+      </header>
+
+      <section class="input-card">
+        <label for="add-text">新しいメモ</label>
+
+        <div class="input-area">
+          <input
+            type="text"
+            id="add-text"
+            placeholder="メモを入力してください..."
+            maxlength="200"
+          />
+          <button id="add-button" type="button">
+            <span>＋</span> 追加
+          </button>
+        </div>
+        <p class="input-hint">Enterキーでも追加できます。</p>
+      </section>
+
+      <section class="memo-section">
+        <div class="section-heading">
           <div>
-            <p>本を読む</p>
-            <button>削除</button>
+            <h2>MEMO LIST</h2>
+            <p>あなたのメモ一覧</p>
           </div>
-        </li>
-      </ul>
-    </div>
+
+          <div class="memo-count">
+            <span id="memo-count">0</span> 件
+          </div>
+        </div>
+
+        <div class="container">
+          <ul id="memo-list"></ul>
+          <p id="empty-message" class="empty-message">
+            ✧ まだメモはありません。<br />
+            最初のメモを書いてみましょう！
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        <p>Made with ♥ · MY MEMO</p>
+        <p>あなたの大切なアイデアを残そう。</p>
+      </footer>
+    </main>
+
     <script src="js/index.js"></script>
   </body>
 </html>
+
